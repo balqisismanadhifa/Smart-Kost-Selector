@@ -152,6 +152,7 @@ void tampilDanUrutkan() {
                  << setw(8)  << daftarKost[i].poinFasilitas << endl;
         }
 	}
+}
 
 long long totalHargaRekursif(int index) {
     if (index >= jumlahKost) {
@@ -280,7 +281,7 @@ void rekomendasiFinal(){
 					}
 					
 			if(tukar){
-				Kost sementara = daftarKost[i];
+				Kost sementara = daftarKost[j];
 				daftarKost[j] = daftarKost[j+1];
 				daftarKost[j+1] = sementara;
 			}
