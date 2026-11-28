@@ -266,7 +266,7 @@ void rekomendasiFinal(){
 		return;
 	}
 	
-	hitungp oin();
+	hitungp poin();
 	
 	for(int i = 0; i<jumlahKost-1; i++){
 		for(int j = 0; j<jumlahKost-i-1 ; i++){
