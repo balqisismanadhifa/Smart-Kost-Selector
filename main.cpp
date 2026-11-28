@@ -151,6 +151,7 @@ void tampilDanUrutkan() {
                  << setw(20) << daftarKost[i].fasilitas
                  << setw(8)  << daftarKost[i].poinFasilitas << endl;
         }
+	}
 
 long long totalHargaRekursif(int index) {
     if (index >= jumlahKost) {
@@ -266,10 +267,10 @@ void rekomendasiFinal(){
 		return;
 	}
 	
-	hitungp poin();
+	hitungpoin();
 	
 	for(int i = 0; i<jumlahKost-1; i++){
-		for(int j = 0; j<jumlahKost-i-1 ; i++){
+		for(int j = 0; j<jumlahKost-i-1 ; j++){
 			bool tukar = false;
 			if(daftarKost[j].skorAkhir < daftarKost[j+1].skorAkhir){
 				tukar = true;
@@ -316,8 +317,4 @@ void rekomendasiFinal(){
          << ", Skor: " << daftarKost[0].skorAkhir << ")\n";
     cout << "================================================================================\n";
 }
-        cout << "===============================================================================\n";
-    } else {
-        cout << "\nPilihan tidak valid!\n";
-    }
-}
+
