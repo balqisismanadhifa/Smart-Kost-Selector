@@ -20,7 +20,93 @@ const int MAX_KOST = 100;
 Kost daftarKost[MAX_KOST];
 int jumlahKost = 0;
 
-void inputKosan();                                  
+void inputKosan() {
+    if (jumlahKost >= MAX_KOST) {
+        cout << "\nKapasitas data kosan sudah penuh (maksimal " << MAX_KOST << " data).\n";
+        return;
+    }
+
+    Kost baru;
+	
+    int nomorUrut = jumlahKost + 1;
+    if (nomorUrut < 10) {
+        baru.id = "KS0" + to_string(nomorUrut);
+    } else {
+        baru.id = "KS" + to_string(nomorUrut);
+    }
+
+    cout << "\n=== INPUT DATA KOSAN (" << baru.id << ") ===\n";
+
+    cin.ignore(); 
+    cout << "Nama Kosan           : ";
+    getline(cin, baru.nama);
+
+    cout << "Harga Sewa / Bulan   : ";
+    cin >> baru.harga;
+
+    cout << "Jarak ke Kampus (m)  : ";
+    cin >> baru.jarak;
+
+    // Label jarak otomatis (dipakai juga di detail pencarian Menu 3)
+    if (baru.jarak <= 500) {
+        baru.labelJarak = "Sangat Dekat";
+    } else if (baru.jarak <= 1000) {
+        baru.labelJarak = "Dekat";
+    } else {
+        baru.labelJarak = "Jauh";
+    }
+	
+    char jawabAC, jawabWifi, jawabListrik, jawabKM;
+    baru.poinFasilitas = 0;
+    baru.fasilitas = "";
+
+    cout << "\n--- Checklist Fasilitas (y/n) ---\n";
+
+    cout << "Ada AC? (y/n)                  : ";
+    cin >> jawabAC;
+    if (jawabAC == 'y' || jawabAC == 'Y') {
+        baru.poinFasilitas += 25;
+        baru.fasilitas += "AC";
+    }
+
+    cout << "Ada Wi-Fi? (y/n)               : ";
+    cin >> jawabWifi;
+    if (jawabWifi == 'y' || jawabWifi == 'Y') {
+        baru.poinFasilitas += 25;
+        if (!baru.fasilitas.empty()) baru.fasilitas += ", ";
+        baru.fasilitas += "Wi-Fi";
+    }
+
+    cout << "Sudah Termasuk Listrik? (y/n)  : ";
+    cin >> jawabListrik;
+    if (jawabListrik == 'y' || jawabListrik == 'Y') {
+        baru.poinFasilitas += 25;
+        if (!baru.fasilitas.empty()) baru.fasilitas += ", ";
+        baru.fasilitas += "Listrik";
+    }
+
+    cout << "Ada Kamar Mandi Dalam? (y/n)   : ";
+    cin >> jawabKM;
+    if (jawabKM == 'y' || jawabKM == 'Y') {
+        baru.poinFasilitas += 25;
+        if (!baru.fasilitas.empty()) baru.fasilitas += ", ";
+        baru.fasilitas += "KM Dalam";
+    }
+
+    if (baru.fasilitas.empty()) {
+        baru.fasilitas = "Tidak ada";
+    }
+
+    baru.poinHarga = 0;
+    baru.poinJarak = 0;
+    baru.skorAkhir = 0;
+
+    daftarKost[jumlahKost] = baru;
+    jumlahKost++;
+
+    cout << "\nData kosan \"" << baru.nama << "\" berhasil disimpan dengan ID " << baru.id
+         << " (Poin Fasilitas: " << baru.poinFasilitas << "/100).\n";
+}
 void tampilDanUrutkan();                           
 void cariDanRataRata();                             
 long long totalHargaRekursif(int index);   
