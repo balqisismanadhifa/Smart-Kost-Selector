@@ -3,6 +3,7 @@
 #include <iomanip> 
 using namespace std;
 
+// Struktur Data (Core Structure)
 struct Kost {
     string id;
     string nama;
@@ -28,6 +29,7 @@ long long totalHargaRekursif(int index);
 void hitungpoin();
 void rekomendasiFinal();                            
 
+// Main Loop & MENU 5: Integrator
 int main() {
     int pilihan;
 
